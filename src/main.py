@@ -1,15 +1,9 @@
-"""
-Command line runner for the Music Recommender Simulation.
-
-This file helps you quickly run and test your recommender.
-
-You will implement the functions in recommender.py:
-- load_songs
-- score_song
-- recommend_songs
-"""
-
-from recommender import load_songs, recommend_songs
+try:
+    # If package is installed or on PYTHONPATH
+    from recommender import load_songs, recommend_songs
+except Exception:
+    # When running as a script from the package directory, use a relative import
+    from .recommender import load_songs, recommend_songs
 
 
 def print_recommendations(label: str, songs, user_prefs: dict, k: int = 5) -> None:
@@ -23,7 +17,7 @@ def print_recommendations(label: str, songs, user_prefs: dict, k: int = 5) -> No
         return
     for song, score, explanation in recommendations:
         print(f"{song['title']} - Score: {score:.2f}")
-        print(f"Because: {explanation}")
+        print(f"Reason: {explanation}")
         print()
 
 
@@ -35,6 +29,12 @@ def main() -> None:
         ("Pop / happy / energetic", {"genre": "pop", "mood": "happy", "energy": 0.8}),
         ("Rock / sad / mid-energy", {"genre": "rock", "mood": "sad", "energy": 0.5}),
         ("Jazz / relaxed / chill", {"genre": "jazz", "mood": "relaxed", "energy": 0.3}),
+        ("Hip-hop / confident / energetic", {"genre": "hip-hop", "mood": "confident", "energy": 0.8}),
+        ("Synthwave / moody / mid-energy", {"genre": "synthwave", "mood": "moody", "energy": 0.75}),
+        ("Folk / nostalgic / low-energy", {"genre": "folk", "mood": "nostalgic", "energy": 0.3}),
+        ("Ambient / chill / very low-energy", {"genre": "ambient", "mood": "chill", "energy": 0.25}),
+        ("Electronic / energetic / high-energy, acoustic averse", {"genre": "electronic", "mood": "energetic", "energy": 0.9, "likes_acoustic": False}),
+        ("Metal / angry / high-energy", {"genre": "metal", "mood": "angry", "energy": 0.95}),
     ]
     for label, prefs in profiles:
         print_recommendations(label, songs, prefs)

@@ -1,0 +1,72 @@
+flowchart TD
+
+    subgraph SETUP["Setup & Usage"]
+        direction TB
+        S1["1. Create virtual env (optional)<br/>python -m venv .venv"] --> S2["2. Activate venv<br/>source .venv/bin/activate (Mac/Linux)<br/>.venv\Scripts\activate (Windows)"]
+        S2 --> S3["3. Install dependencies<br/>pip install -r requirements.txt"]
+        S3 --> S4["4. Run the app<br/>python -m src.main"]
+        S4 --> S5["5. Run the test suite<br/>pytest"]
+    end
+
+    subgraph COMPONENTS["Core Components (src/recommender.py)"]
+        SONGCLASS["Song dataclass<br/>id, title, artist, genre, mood,<br/>energy, tempo_bpm, valence,<br/>danceability, acousticness"]
+        PROFILECLASS["UserProfile dataclass<br/>favorite_genre, favorite_mood,<br/>target_energy, likes_acoustic"]
+        RECCLASS["Recommender class<br/>recommend(), explain_recommendation()"]
+    end
+
+    subgraph INPUT["Input"]
+        DATA[("data/songs.csv<br/>id, title, artist, genre, mood,<br/>energy, tempo_bpm, valence,<br/>danceability, acousticness")]
+        PREFS["User preferences dict<br/>genre, mood, energy,<br/>acousticness / likes_acoustic, k"]
+    end
+
+    subgraph PROCESSING["Processing"]
+        direction TB
+        LOAD["load_songs()<br/>parse CSV, cast numeric fields to float"]
+        SCORE["score_song()<br/>weighted match: genre .35, mood .25,<br/>energy .25, acoustic .15"]
+        FILTER["recommend_songs()<br/>drop songs scoring below<br/>MIN_RECOMMEND_SCORE (0.5)"]
+        RANK["recommend_songs()<br/>sort qualified songs by<br/>(-score, -valence, id), take top k"]
+        LOAD --> SCORE --> FILTER --> RANK
+    end
+
+    subgraph OUTPUT["Output"]
+        RESULT["Ranked (song, score, explanation)<br/>tuples, top k results"]
+        PRINT["main.py: print_recommendations()<br/>formatted console output"]
+        RESULT --> PRINT
+    end
+
+    subgraph TESTING["Testing Plan"]
+        direction TB
+        T1["Unit test: recommend() returns<br/>k songs sorted by score<br/>(tests/test_recommender.py)"]
+        T2["Unit test: explain_recommendation()<br/>returns a non-empty string"]
+        T3["Edge cases via src/main.py:<br/>empty prefs · no genre/mood match ·<br/>energy out of [0,1] range · case sensitivity ·<br/>whitespace padding · falsy likes_acoustic=0 ·<br/>k=0 / negative k / k > dataset size ·<br/>explicit None prefs · numeric-string energy ·<br/>unrelated extra keys"]
+        T4["Manual verification:<br/>diff console output against README's<br/>'Sample Recommendation Output' section"]
+        T1 --> T4
+        T2 --> T4
+        T3 --> T4
+    end
+
+    S5 -.-> DATA
+    DATA --> LOAD
+    PREFS --> SCORE
+    RANK --> RESULT
+
+    SONGCLASS -.defines shape of.-> DATA
+    PROFILECLASS -.defines shape of.-> PREFS
+    RECCLASS -.wraps.-> SCORE
+    RECCLASS -.wraps.-> RANK
+
+    PRINT ==> TESTING
+
+    classDef setupStyle fill:#e0f2ff,stroke:#3b82f6,color:#1e3a5f
+    classDef inputStyle fill:#e8f5e9,stroke:#4caf50,color:#1b3a20
+    classDef processStyle fill:#fff3e0,stroke:#fb8c00,color:#5a3400
+    classDef outputStyle fill:#f3e5f5,stroke:#9c27b0,color:#3a1f42
+    classDef testStyle fill:#ffebee,stroke:#e53935,color:#5c1a1a
+    classDef compStyle fill:#eceff1,stroke:#607d8b,color:#263238
+
+    class S1,S2,S3,S4,S5 setupStyle
+    class DATA,PREFS inputStyle
+    class LOAD,SCORE,FILTER,RANK processStyle
+    class RESULT,PRINT outputStyle
+    class T1,T2,T3,T4 testStyle
+    class SONGCLASS,PROFILECLASS,RECCLASS compStyle

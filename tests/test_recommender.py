@@ -40,8 +40,9 @@ def test_recommend_returns_songs_sorted_by_score():
     rec = make_small_recommender()
     results = rec.recommend(user, k=2)
 
-    assert len(results) == 2
-    # Starter expectation: the pop, happy, high energy song should score higher
+    # Only the pop/happy/high-energy song clears MIN_RECOMMEND_SCORE; the
+    # unrelated lofi/chill song is dropped rather than padding out to k=2.
+    assert len(results) == 1
     assert results[0].genre == "pop"
     assert results[0].mood == "happy"
 
