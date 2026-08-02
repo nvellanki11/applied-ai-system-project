@@ -11,7 +11,7 @@ Record Recommendations
 
 Describe what your recommender is designed to do and who it is for. 
 
-This recommendation tool is used for avid music listeners who have access to a collection of songs and their content-based attributes. Users would input their preferences across multiple aspects of music, and from their dataset a ranking system would be made to recommend them k number of songs to try out.
+This recommendation tool is used for avid music listeners who have access to a collection of songs and their content-based attributes. Users can input their preferences across multiple aspects of music, and from their dataset a ranking system would be made to recommend them k number of songs to try out.
 
 
 ---
@@ -40,7 +40,7 @@ The dataset features 50 songs (I expanded it from the original 20) covering genr
 
 Where does your system seem to work well  
 
-My system performs especially well when checking edge cases, including unique user preferences and unexpected inputs. It also does strongly on recommendations that match the user's genre of choice. main.py now has 9 starter profiles across a much wider spread of genres and moods rather than the original 3, so the model's logic is validated against more diverse data. The minimum threshold also means the system is now less likely to hand back a song that doesn't actually fit the user's preferences.
+My system performs especially well when checking edge cases, including unique user preferences and unexpected inputs. It also does strongly on recommendations that match the user's genre of choice. main.py now has 9 starter profiles across a much wider spread of genres and moods rather than the original 3, so the model's logic is validated against more diverse data. It can also handle a user's custom inputs. The added minimum threshold means the system is now less likely to hand back a song that doesn't actually fit the user's preferences.
 
 
 ---
@@ -49,7 +49,7 @@ My system performs especially well when checking edge cases, including unique us
 
 Where the system struggles or behaves unfairly. 
 
-The model really only considers the 4 main features mentioned above, and it's limitations include a lack of language consideration, small dataset (50 songs, still not big enough), and knowledge of only mainstream genres. It would be very harsh on more niche music, which could prevent the user from expanding their taste as their known songs base increases. One more thing is that it doesn't consider explicit music ratings, which could be harmful especiailly if young people are using the tool.
+The model's limitations include a lack of language consideration, small dataset (50 songs, still not big enough), and knowledge of only mainstream genres. It would be very harsh on more niche music, which could prevent the user from expanding their taste as their known songs base increases. One more thing is that it doesn't consider explicit music ratings, which could be harmful especiailly if young people are using the tool.
 
 The minimum-score threshold also adds a new constraint: it intentionally trades False Negatives for fewer False Positives, so a user with unusual or very narrow preferences may sometimes get zero recommendations back rather than any semi-accurate ones. That's a reasonable tradeoff for trust, but it means the model can appear unhelpful at times when a loose match would have been preffered.
 
@@ -70,7 +70,7 @@ What surprised me most was that a couple of strange inputs (huge energy numbers,
 
 Ideas for how you would improve the model next.  
 
-I already expanded the dataset from 20 to 50 songs and diversified the genres in main.py, but I would keep growing both further, along with the features considered (ex: tempo, danceability aren't scored yet, only stored). I would also run an error metric to compare a real user's enjoyed songs from their recommendation, to analyze the model's precision and recall, and tune the minimum-score threshold based on real feedback rather than my own intuition.
+I already expanded the dataset from 20 to 50 songs and diversified the genres in main.py, but I would keep growing both further, along with the features considered (ex: tempo, danceability aren't scored yet, only stored). I would also run an error metric to compare a real user's enjoyed songs from their recommendation, to analyze the model's precision and recall, and tune the minimum-score threshold based on real feedback rather than my own intuition. Lastly, I would want to add a way to provide feedback to a user who attempts to build their own profile, as reasoning to justify their recommendations (or lack of in some cases).
 
 
 ---

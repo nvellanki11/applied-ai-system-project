@@ -14,12 +14,12 @@ This is a significant project because it is a real tool that can and is used by 
 
 Architecture Overview: A short explanation of your system diagram.
 
-Three classes exist, defining the characteristics of a song, a user profile and reccommendations. These each have a different role in the pipeline, which takes 2 kinds of inputs: song data, in csv format, and user preferences, stored as a python dictionary. These inputs are processed by the model, which scores and ranks songs with the highest score, and the resulting top k songs are printed to the user's console. 
+Three classes exist, defining the characteristics of a song, a user profile and reccommendations. These each have a different role in the pipeline, which takes 2 kinds of inputs: song data, in csv format, and user preferences, stored as a python dictionary. These inputs are processed by the model, which scores and ranks songs with the highest score, and the resulting top k songs are printed to the user's console. As per a final case, users can enter their own preferences to build a profile and recieve recommendations.
 
 
 Setup Instructions: Step-by-step directions to run your code.
 
-Upon forking and cloning the repository to an editor (like VS code), create and activate a Python virtual environment. This is necessary to install dependencies, which are found in the requirements.txt file. The app's code can be found and ran in main.py, and for an in-depth view run the test suite using pytest.
+Upon forking and cloning the repository to an editor (like VS code), create and activate a Python virtual environment. This is necessary to install dependencies, which are found in the requirements.txt file. The app's code can be found and ran in main.py, and for an in-depth view run the test suite using pytest. Upon running the main.py code, the user (you) will be prompted to answer a few questions to recieve personalized recommendations from the system.
 
 
 Sample Interactions: Include at least 2-3 examples of inputs and the resulting AI outputs to demonstrate the system is functional.
@@ -39,6 +39,13 @@ Because: matches favorite genre (pop); close to target energy (0.8 vs 0.82)
 - Gym Hero - Score: 0.95
 Because: matches favorite genre (pop); close to target energy (0.8 vs 0.93)
 
+Custom/Interactive Input - My preferences = {'genre': 'jazz', 'mood': 'chill', 'energy': 0.4, 'likes_acoustic': False} k=3
+Output: - Coffee Shop Stories - Score: 0.59
+Reason: matches favorite genre (jazz); close to target energy (0.4 vs 0.37)
+- Rain on Vinyl - Score: 0.58
+Reason: matches favorite genre (jazz); close to target energy (0.4 vs 0.34)
+- Slow Burn Theory - Score: 0.58
+Reason: matches favorite genre (jazz); close to target energy (0.4 vs 0.33)
 
 Design Decisions: Why you built it this way, and what trade-offs you made.
 

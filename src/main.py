@@ -6,6 +6,55 @@ except Exception:
     from .recommender import load_songs, recommend_songs
 
 
+def prompt_user_profile() -> tuple:
+    """Interactively collect a preferences dict and k from the console.
+
+    Every field is optional (blank input skips it), mirroring how
+    score_song() treats absent preferences as "no opinion" rather than
+    a mismatch.
+    """
+    print("\nLet's build your profile! Press Enter to skip any question.")
+
+    prefs = {}
+
+    genre = input("Favorite genre (e.g. pop, jazz, rock): ").strip()
+    if genre:
+        prefs["genre"] = genre
+
+    mood = input("Favorite mood (e.g. happy, chill, sad): ").strip()
+    if mood:
+        prefs["mood"] = mood
+
+    energy_raw = input("Target energy, 0.0-1.0: ").strip()
+    if energy_raw:
+        try:
+            prefs["energy"] = float(energy_raw)
+        except ValueError:
+            print(f"  (ignoring invalid energy value: {energy_raw!r})")
+
+    acoustic_raw = input("Do you like acoustic songs? (y/n): ").strip().lower()
+    if acoustic_raw in ("y", "yes"):
+        prefs["likes_acoustic"] = True
+    elif acoustic_raw in ("n", "no"):
+        prefs["likes_acoustic"] = False
+
+    k_raw = input("How many recommendations do you want? (default 5): ").strip()
+    k = 5
+    if k_raw:
+        try:
+            k = int(k_raw)
+        except ValueError:
+            print(f"  (ignoring invalid k value: {k_raw!r}, defaulting to 5)")
+
+    return prefs, k
+
+
+def run_interactive(songs) -> None:
+    """Prompt the user for a profile via the console and print their recommendations."""
+    prefs, k = prompt_user_profile()
+    print_recommendations("Your custom profile", songs, prefs, k=k)
+
+
 def print_recommendations(label: str, songs, user_prefs: dict, k: int = 5) -> None:
     print(f"\n{'=' * 70}")
     print(f"{label}")
@@ -105,6 +154,8 @@ def main() -> None:
     ]
     for label, prefs, k in edge_cases:
         print_recommendations(label, songs, prefs, k=k)
+
+    run_interactive(songs)
 
 
 if __name__ == "__main__":
