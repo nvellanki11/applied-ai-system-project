@@ -70,7 +70,7 @@ What surprised me most was that a couple of strange inputs (huge energy numbers,
 
 Ideas for how you would improve the model next.  
 
-I already expanded the dataset from 20 to 50 songs and diversified the genres in main.py, but I would keep growing both further, along with the features considered (ex: tempo, danceability aren't scored yet, only stored). I would also run an error metric to compare a real user's enjoyed songs from their recommendation, to analyze the model's precision and recall, and tune the minimum-score threshold based on real feedback rather than my own intuition. Lastly, I would want to add a way to provide feedback to a user who attempts to build their own profile, as reasoning to justify their recommendations (or lack of in some cases).
+I already expanded the dataset from 20 to 50 songs and diversified the genres in main.py, but I would keep growing both further, along with the features considered (ex: tempo, danceability aren't scored yet, only stored). I would also run an error metric to compare a real user's enjoyed songs from their recommendation, to analyze the model's precision and recall, and tune the minimum-score threshold based on real feedback rather than my own intuition. Lastly, I would want to add a way to provide feedback to a user who attempts to build their own profile, as reasoning to justify their recommendations (or lack of in some cases). Should also consider semantic search for genres, moods, etc.
 
 
 ---
